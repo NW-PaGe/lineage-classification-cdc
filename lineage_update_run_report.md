@@ -1,5 +1,5 @@
 # Lineage Classification Update Run Report
-Run time: 2026-10-27T08:20:54
+Run time: 2026-12-18T09:10:35
 
 This report records automation steps, warnings, validation checks, and required manual review actions.
 
@@ -9,15 +9,15 @@ Command: `uv run pull_hexcodes/decision_tree.py`
 STDOUT:
 ```
 Downloading Tableau workbook…
-Archived previous pending_additions.csv -> /home/dah0303/lineage-classification-cdc/pull_hexcodes/retired/pending_additions_2026-10-27_2.csv
-Archived previous final_augmented_runninglist.csv -> /home/dah0303/lineage-classification-cdc/pull_hexcodes/retired/final_augmented_runninglist_2026-10-27_2.csv
+Archived previous pending_additions.csv -> /home/dah0303/lineage-classification-cdc/pull_hexcodes/retired/pending_additions_2026-12-18_2.csv
+Archived previous final_augmented_runninglist.csv -> /home/dah0303/lineage-classification-cdc/pull_hexcodes/retired/final_augmented_runninglist_2026-12-18_2.csv
 Loaded running list: 121 variants
-Found new Tableau candidates: 51
-Wrote /home/dah0303/lineage-classification-cdc/pull_hexcodes/pending_additions.csv (51 rows; 25 awaiting approval)
-Approved additions included: 26
-Wrote /home/dah0303/lineage-classification-cdc/pull_hexcodes/final_augmented_runninglist.csv (147 total variants)
+Found new Tableau candidates: 52
+Wrote /home/dah0303/lineage-classification-cdc/pull_hexcodes/pending_additions.csv (52 rows; 25 awaiting approval)
+Approved additions included: 27
+Wrote /home/dah0303/lineage-classification-cdc/pull_hexcodes/final_augmented_runninglist.csv (148 total variants)
 Wrote /home/dah0303/lineage-classification-cdc/pull_hexcodes/qa_disagreements.csv (FYI only; does not overwrite running list)
-Run complete: 2026-10-27T08:20:55
+Run complete: 2026-12-18T09:10:37
 ```
 ✅ Completed: Step 1 — Pull latest CDC lineage updates
 
@@ -35,14 +35,14 @@ Validation summary:
 ✅ Found expected file: `pull_hexcodes/pending_additions.csv`
 
 Approval summary:
-- Approved rows: 26
+- Approved rows: 27
 - Rejected rows: 25
 ✅ No pending lineage reviews remain.
 
 ## QA disagreement check
 ✅ Found expected file: `pull_hexcodes/qa_disagreements.csv`
 
-🟡 STATUS: PAUSED FOR HUMAN REVIEW — 23 QA disagreement row(s) detected.
+🟡 STATUS: PAUSED FOR HUMAN REVIEW — 19 QA disagreement row(s) detected.
 
 NEXT ACTION REQUIRED:
 1. Open pull_hexcodes/qa_disagreements.csv
@@ -55,14 +55,14 @@ Showing first 10 QA disagreement rows:
   variant hex_code tableau_hex
 B.1.1.529  #FFBE7D     #E26028
      BA.2  #9CCD67     #E15759
-BA.2.12.1  #7CB342     #EDC948
   BA.2.86  #D770EE     #D771F1
      BA.5  #80CBC4     #76B7B2
-     BF.7  #81D4FA     #A0CBE8
-     BQ.1  #006064     #FFBE7D
    BQ.1.1  #00838F     #A0CBE8
-   CH.1.1  #827717     #A0CBE8
      JN.1  #61018F     #660099
+  JN.1.18  #4AF32F     #4DF230
+JN.1.18.6  #D16F2C     #E16B1D
+   KP.2.3  #628DE8     #E15759
+     KP.3  #B06589     #F28E2B
 ```
 
 See lineage_update_run_report.md for full details.
@@ -77,19 +77,19 @@ Command: `uv run pull_hexcodes/decision_tree.py`
 STDOUT:
 ```
 Downloading Tableau workbook…
-Archived previous pending_additions.csv -> /home/dah0303/lineage-classification-cdc/pull_hexcodes/retired/pending_additions_2026-10-27_3.csv
-Archived previous final_augmented_runninglist.csv -> /home/dah0303/lineage-classification-cdc/pull_hexcodes/retired/final_augmented_runninglist_2026-10-27_3.csv
+Archived previous pending_additions.csv -> /home/dah0303/lineage-classification-cdc/pull_hexcodes/retired/pending_additions_2026-12-18_3.csv
+Archived previous final_augmented_runninglist.csv -> /home/dah0303/lineage-classification-cdc/pull_hexcodes/retired/final_augmented_runninglist_2026-12-18_3.csv
 Loaded running list: 121 variants
-Found new Tableau candidates: 51
-Wrote /home/dah0303/lineage-classification-cdc/pull_hexcodes/pending_additions.csv (51 rows; 25 awaiting approval)
-Approved additions included: 26
-Wrote /home/dah0303/lineage-classification-cdc/pull_hexcodes/final_augmented_runninglist.csv (147 total variants)
+Found new Tableau candidates: 52
+Wrote /home/dah0303/lineage-classification-cdc/pull_hexcodes/pending_additions.csv (52 rows; 25 awaiting approval)
+Approved additions included: 27
+Wrote /home/dah0303/lineage-classification-cdc/pull_hexcodes/final_augmented_runninglist.csv (148 total variants)
 Wrote /home/dah0303/lineage-classification-cdc/pull_hexcodes/qa_disagreements.csv (FYI only; does not overwrite running list)
-Run complete: 2026-10-27T08:20:57
+Run complete: 2026-12-18T09:10:42
 ```
 ✅ Completed: Step 2 — Apply approved lineage updates
 ✅ Found expected file: `pull_hexcodes/final_augmented_runninglist.csv`
-Running list size check passed (147 rows).
+Running list size check passed (148 rows).
 
 ## Step 3 — Generate clinical output
 Command: `uv run main.py --workflow-type clinical --lineage-list pull_hexcodes/final_augmented_runninglist.csv -o results/lineage_classifications.csv`
@@ -112,7 +112,7 @@ Checking for variants in the list of CDC-tracked variant list that are missing h
 The correction key is up to date with all withdrawn lineages.
 Successfully produced the clinical lineage classification file! 
 
-shape: (6_016, 7)
+shape: (6_048, 7)
 ┌────────────────┬────────────────┬────────┬──────────┬────────────────┬────────────────┬──────────┐
 │ lineage_extrac ┆ Description    ┆ status ┆ who_name ┆ doh_variant_na ┆ doh_variant_na ┆ hex_code │
 │ ted            ┆ ---            ┆ ---    ┆ ---      ┆ me             ┆ me_tables      ┆ ---      │
@@ -131,18 +131,18 @@ shape: (6_016, 7)
 │ A.2.3          ┆ Scottish       ┆ active ┆ N/A      ┆ Other          ┆ Other          ┆ #FABFD2  │
 │                ┆ lineage        ┆        ┆          ┆                ┆                ┆          │
 │ …              ┆ …              ┆ …      ┆ …        ┆ …              ┆ …              ┆ …        │
-│ XHB            ┆ Recombinant    ┆ active ┆ N/A      ┆ Other          ┆ Other          ┆ #FABFD2  │
+│ XHG            ┆ Recombinant    ┆ active ┆ N/A      ┆ Other          ┆ Other          ┆ #FABFD2  │
 │                ┆ lineage of     ┆        ┆          ┆                ┆                ┆          │
-│                ┆ PY.1.1,…       ┆        ┆          ┆                ┆                ┆          │
-│ XHC            ┆ Recombinant    ┆ active ┆ N/A      ┆ Other          ┆ Other          ┆ #FABFD2  │
+│                ┆ TJ.1, S…       ┆        ┆          ┆                ┆                ┆          │
+│ XHH            ┆ Recombinant    ┆ active ┆ N/A      ┆ Other          ┆ Other          ┆ #FABFD2  │
 │                ┆ lineage of     ┆        ┆          ┆                ┆                ┆          │
-│                ┆ XFG.5.4…       ┆        ┆          ┆                ┆                ┆          │
-│ XHD            ┆ Recombinant    ┆ active ┆ N/A      ┆ Other          ┆ Other          ┆ #FABFD2  │
+│                ┆ XFG.6.1…       ┆        ┆          ┆                ┆                ┆          │
+│ XHJ            ┆ Recombinant    ┆ active ┆ N/A      ┆ Other          ┆ Other          ┆ #FABFD2  │
 │                ┆ lineage of     ┆        ┆          ┆                ┆                ┆          │
-│                ┆ XFG.3.4…       ┆        ┆          ┆                ┆                ┆          │
-│ XHE            ┆ Recombinant    ┆ active ┆ N/A      ┆ Other          ┆ Other          ┆ #FABFD2  │
+│                ┆ PJ.2.1,…       ┆        ┆          ┆                ┆                ┆          │
+│ XHK            ┆ Recombinant    ┆ active ┆ N/A      ┆ Other          ┆ Other          ┆ #FABFD2  │
 │                ┆ lineage of     ┆        ┆          ┆                ┆                ┆          │
-│                ┆ PQ.16.1…       ┆        ┆          ┆                ┆                ┆          │
+│                ┆ TM.1, X…       ┆        ┆          ┆                ┆                ┆          │
 │ N/A            ┆ N/A            ┆ active ┆ N/A      ┆ Other          ┆ Other          ┆ #FABFD2  │
 └────────────────┴────────────────┴────────┴──────────┴────────────────┴────────────────┴──────────┘
 ```
@@ -169,7 +169,7 @@ Checking for variants in the list of CDC-tracked variant list that are missing h
 The correction key is up to date with all withdrawn lineages.
 Successfully produced the wastewater lineage classification file! 
 
-shape: (6_309, 7)
+shape: (6_341, 7)
 ┌────────────────┬───────────────┬───────────┬──────────┬───────────────┬───────────────┬──────────┐
 │ lineage_extrac ┆ Description   ┆ status    ┆ who_name ┆ doh_variant_n ┆ wastewater_va ┆ hex_code │
 │ ted            ┆ ---           ┆ ---       ┆ ---      ┆ ame           ┆ riant_name    ┆ ---      │
@@ -208,21 +208,21 @@ shape: (6_309, 7)
 ## Output validation
 ✅ Found expected file: `results/lineage_classifications.csv`
 ✅ `results/lineage_classifications.csv` passed validation.
-Rows: 6016
+Rows: 6048
 Columns: 7
 ✅ Found expected file: `results/ww_lineage_classifications.csv`
 ✅ `results/ww_lineage_classifications.csv` passed validation.
-Rows: 6309
+Rows: 6341
 Columns: 7
 
 ## SUMMARY
-Pending lineage rows: 51
-Approved rows: 26
+Pending lineage rows: 52
+Approved rows: 27
 Rejected rows: 25
 Still pending review: 0
-QA disagreements: 23
-Clinical output rows: 6016
-Wastewater output rows: 6309
+QA disagreements: 21
+Clinical output rows: 6048
+Wastewater output rows: 6341
 
 ## FINAL STATUS
 ✅ SUCCESS: Pipeline completed successfully.
